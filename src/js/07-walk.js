@@ -14,8 +14,15 @@ const look=f=>{face=f};
 function flyBtn(){const b=$("#flyb");b.hidden=!num("dragon");b.classList.toggle("on",flying)}
 function hud(){$("#gems").innerHTML=Array.from({length:NEED},(_,i)=>`<i class="gem ${i<charge()?"on":""}"></i>`).join("")+`<span id="coins"><img src="${src("coin")}">${num("coins")}</span>`}
 function rehot(){const r=region(hero.y),c=PATCH.filter(p=>p.r===r&&Math.hypot(p.x-hero.x,p.y-hero.y)>24);hot=ready()?[]:shuffle(c).slice(0,5)}
-function fan(){trail=[];for(let i=0;i<130;i++)trail.push({x:hero.x-Math.sin(i*.11)*7,y:hero.y+i*.3,s:0})}
-function goWorld(line){scene("world",async c=>{if(!hero){hero=birth(Math.min(lvl(),NR-1));cam=null}flying=false;flyBtn();hud();rehot();mood();goal=null;keys={};down=null;fan();cv.focus?.();
+// The Lautlinge follow his footprints. Each has its place a fixed way behind him, measured along the path he took, and
+// glides there, so none ever jumps from print to print; it hops by the ground it covers, and comes to rest with him.
+const GAP=11.5,LEAD=12;let mates=[];
+function fan(){trail=[];for(let i=0;i<190;i++)trail.push({x:hero.x-Math.sin(i*.11)*7,y:hero.y+i*.3});mates=[];follow(0)}
+function follow(dt){const N=team().length;let i=0,run=0,a=hero;const f=dt?1-Math.exp(-dt*14):1;
+ const settle=(x,y)=>{const m=mates[i];if(!m)mates[i]={x,y,way:i*2,go:0};else{const dx=(x-m.x)*f,dy=(y-m.y)*f,d=Math.hypot(dx,dy);m.x+=dx;m.y+=dy;m.way+=d;if(dt)m.go+=(Math.min(1,d/dt/40)-m.go)*Math.min(1,dt*10)}i++};
+ for(const b of trail){const l=Math.hypot(b.x-a.x,b.y-a.y);while(i<N&&l>0&&run+l>=LEAD+i*GAP){const t=(LEAD+i*GAP-run)/l;settle(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)}run+=l;a=b;if(i>=N)break}
+ while(i<N)settle(a.x,a.y);mates.length=N}
+function goWorld(line){scene("world",async c=>{if(!hero){hero=birth(Math.min(lvl(),NR-1));cam=null}flying=false;flyBtn();hud();rehot();mood();goal=null;keys={};down=null;if(!trail.length||Math.hypot(trail[0].x-hero.x,trail[0].y-hero.y)>4)fan();else follow(0);cv.focus?.();
  inWorld=true;wake=Date.now();grum=null;const fights=team().length>=3&&!ready()&&num("rest")<=0;
  if(fights){const r=region(hero.y),s=PATCH.filter(p=>p.r===r&&Math.hypot(p.x-hero.x,p.y-hero.y)>62),p=pick(s.length?s:PATCH.filter(q=>q.r===r));grum={x:p.x,y:p.y+6,tx:p.x,ty:p.y+6,t:0,r}}
  await c.wait(350);if(ready())await c.say("v_gate");else if(fights&&!num("wins"))await c.say(...(line||[]),"v_grum");else if(line)await c.say(...line);
@@ -34,7 +41,7 @@ cv.addEventListener("pointermove",e=>{if(down){down.x=e.clientX;down.y=e.clientY
 for(const t of["pointerup","pointercancel"])cv.addEventListener(t,()=>{if(down&&cam)goal=toWorld(down.x,down.y),goal.y+=3;down=null});
 const DIR={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]};
 addEventListener("keydown",e=>{if(DIR[e.key]&&inWorld){keys[e.key]=1;goal=null;wake=Date.now();e.preventDefault()}});addEventListener("keyup",e=>delete keys[e.key]);addEventListener("blur",()=>keys={});
-const mate=i=>trail[Math.min(trail.length-1,9+i*9)]||hero;
+const mate=i=>mates[i]||hero;
 // keeps a walker out of walls, water and things; answers whether it had to
 function keep(o,big){const x=o.x,y=o.y;o.x=Math.max(11,Math.min(RW-11,o.x));o.y=Math.min(-7,Math.max(-NR*RH+(Math.abs(o.x-130)<24?42:9),o.y));
  {const e=-6*RH;if(Math.abs(o.x-130)<47&&o.y<e+34&&o.y>e-66){if(o.fx!=null&&Math.abs(o.fx-130)>=46.5)o.x=130+Math.sign(o.fx-130)*47;else o.y=o.from>e-16?e+34:e-66}}
@@ -53,7 +60,7 @@ function step(dt){let dx=0,dy=0;for(const k in keys){dx+=DIR[k][0];dy+=DIR[k][1]
   if(m<v*.25){if((stuck+=dt)>.5){goal=null;stuck=0}}else stuck=0;
   if(Math.abs(dx)>Math.abs(dy)*.75){face="r";flip=dx<0}else face=dy<0?"u":"d";
   phase+=m/7.5;const q=Math.floor(phase);if(q!==stepN){stepN=q;if(q%2===0&&!flying){sfx.step();puff(hero.x,hero.y,REG[region(hero.y)].e,2)}}
-  const t=trail[0];if(!t||Math.hypot(t.x-hero.x,t.y-hero.y)>1.3){trail.unshift({x:hero.x,y:hero.y});trail.length=Math.min(trail.length,130)}}
+  const t=trail[0];if(!t||Math.hypot(t.x-hero.x,t.y-hero.y)>1.3){trail.unshift({x:hero.x,y:hero.y});trail.length=Math.min(trail.length,190)}}
  else{phase=1;stepN=1}
  const near=(x,y,r)=>Math.hypot(hero.x-x,hero.y-y)<r;
  if(flying){const k=region(hero.y);if(k!==step.r){step.r=k;mood()}}

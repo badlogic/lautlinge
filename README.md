@@ -21,7 +21,8 @@ npm run deploy   # on slayer, in /home/badlogic/lautlinge.mariozechner.at: build
 
 `lvl` is the region he has reached (0 to 11). A region's own letter comes first in its tall grass. Five gems open its
 gate, with a word to build (`WORDS`); region 5's is King Grummel, region 11's the dragon. New games start in regions 6
-(balloons), 7 (chests), 8 (eggs) and 9 (signs). Missed letters come back sooner (`due:`), and letters he mixes up
+(balloons), 7 (chests), 8 (eggs) and 9 (signs). Building a word, he always hears the
+next letter's sound; waiting or missing twice makes the right monster glow. Missed letters come back sooner (`due:`), and letters he mixes up
 (`mix:`) stand side by side.
 
 The save is in the browser's `localStorage`. Parents' page (hold the people icon): listen to every sound, jump ahead,
