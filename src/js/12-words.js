@@ -3,16 +3,22 @@ function spell(o={}){scene("spell",async c=>{const kind=o.kind||"gate",w=o.w||WO
  const need=[...new Set(w)],extra=shuffle(known().filter(L=>!need.includes(L)&&n(L))).slice(0,Math.max(0,Math.min(4,need.length+1)-need.length)),opts=gap>=0?[w[gap],...near_(w[gap]).slice(0,2)]:kind==="egg"?[...need,...near_(w[0]).filter(x=>!need.includes(x)).slice(0,2)]:[...need,...extra],G0=kind==="gate"?"gate":kind,G1=kind==="gate"?"gateopen":kind==="chest"?"chestopen":"egg";$("#sgate").className="at "+kind;$("#pic").className=kind
  document.querySelectorAll("#guest,.heart").forEach(e=>e.remove());$("#sgate").innerHTML=`<img src="${src(G0)}">`;$("#pic").innerHTML=pic;$("#pic").style.display=kind==="egg"?"none":"";
  const slots=$("#slots"),tray=$("#tray");slots.innerHTML=[...w].map((x,i)=>gap>=0&&i!==gap?`<div class="slot full">${glyph(x,false)}</div>`:'<div class="slot"></div>').join("");tray.innerHTML=shuffle(opts).map(L=>`<button class="tile" data-l="${L}">${mon(L)}</button>`).join("");
- const mark=()=>[...slots.children].forEach((s,i)=>s.classList.toggle("now",i===at)),ask=()=>{poke=Date.now();return c.say("l_"+w[at])};
+ const sound=()=>{poke=Date.now();const s=slots.children[at];s?.classList.remove("ring");void s?.offsetWidth;s?.classList.add("ring");return c.say("l_"+w[at])},ask=sound;
+ // Two moments he can tell apart: "that one is right" (chime, green, the monsters rest), then, after a pause, "and the
+ // next one?" (a question mark, the monsters wake, "Hör gut zu!", the sound). A tap during the question answers it.
+ let turn=0;slots.style.setProperty("--n",w.length);
+ const rest=on=>tray.classList.toggle("rest",on),question=async()=>{const me=++turn;[...slots.children].forEach((s,i)=>{s.classList.toggle("now",i===at);if(i===at)s.innerHTML="<b>?</b>"});rest(false);tray.querySelectorAll(".tile").forEach((b,i)=>b.animate([{translate:"0 0"},{translate:"0 -3.5vmin",offset:.4},{translate:"0 0"}],{duration:420,delay:i*90,easing:"ease-out"}));sfx.ask();poke=Date.now();busy=false;
+  await c.wait(350);if(busy||me!==turn)return;if(help){await c.say("v_listen",200);if(busy||me!==turn)return;await sound()}else await c.say(snd[0])};
+ const hand=()=>{const s=slots.children[at]?.getBoundingClientRect(),t=tray.getBoundingClientRect();if(!s)return;const e=document.createElement("div");e.className="hand";e.textContent="👆";$("#spell").append(e);const x=s.left+s.width/2,y0=t.top+t.height*.45,y1=s.top+s.height*.6;e.animate([{transform:`translate(${innerWidth/2}px,${y0}px)`,opacity:0},{transform:`translate(${innerWidth/2}px,${y0}px)`,opacity:1,offset:.2},{transform:`translate(${innerWidth/2}px,${y0}px) scale(.8)`,opacity:1,offset:.32},{transform:`translate(${x}px,${y1}px)`,opacity:1,offset:.8},{transform:`translate(${x}px,${y1}px)`,opacity:0}],{duration:1900,easing:"ease-in-out"}).onfinish=()=>e.remove()};
  $("#pic").onclick=()=>{if(!busy){poke=Date.now();c.say(...snd)}};$("#sgate").onclick=()=>{if(!busy&&kind!=="gate"){poke=Date.now();c.say(...snd)}};$("#hear2").onclick=()=>{if(!busy)(kind==="gate"||miss?ask():c.say(...snd))};
  tray.querySelectorAll(".tile").forEach(b=>b.onclick=async()=>{if(busy)return;poke=Date.now();const L=b.dataset.l;
   tray.querySelectorAll(".hintt").forEach(x=>{x.classList.remove("hintt");x.style.filter=""});
-  if(L!==w[at]){miss++;slip(w[at],L);busy=true;sfx.boing();b.classList.add("no");await c.say("l_"+L);b.classList.remove("no");await c.say(150,"v_again");busy=false;if(miss>1){const g=tray.querySelector(`[data-l="${w[at]}"]`);g.classList.add("hintt");g.style.filter="drop-shadow(0 0 3vmin #ffef3a) brightness(1.15)"}await ask();return}
+  turn++;if(L!==w[at]){miss++;slip(w[at],L);busy=true;sfx.boing();b.classList.add("no");await c.say("l_"+L);b.classList.remove("no");await c.say(150,"v_again");busy=false;if(miss>1){const g=tray.querySelector(`[data-l="${w[at]}"]`);g.classList.add("hintt");g.style.filter="drop-shadow(0 0 3vmin #ffef3a) brightness(1.15)"}await ask();return}
   busy=true;miss=0;const s=slots.children[at],f=b.getBoundingClientRect(),t=s.getBoundingClientRect(),g=b.cloneNode(true);g.style.cssText=`position:fixed;left:${f.left}px;top:${f.top}px;width:${f.width}px;z-index:30`;document.body.append(g);sfx.fly();
   await g.animate([{transform:"none"},{transform:`translate(${(t.left+t.width/2-f.left-f.width/2)}px,${t.top+t.height/2-f.top-f.height/2}px) scale(.6)`}],{duration:380,easing:"ease-in-out"}).finished;g.remove();if(!c.on())return;
-  s.innerHTML=glyph(L,false);s.classList.add("full");at=gap>=0?w.length:at+1;mark();sing(b.firstChild);await c.say("l_"+L);
-  if(at<w.length){busy=false;if(help){await c.wait(150);if(!busy)await ask()}return}
-  tray.innerHTML="";await c.wait(300);for(let i=0;i<w.length;i++){slots.children[i].classList.add("sing");await c.say("l_"+w[i]);slots.children[i].classList.remove("sing")}
+  s.innerHTML=glyph(L,false);s.classList.remove("now","ring");s.classList.add("full","good");at=gap>=0?w.length:at+1;sfx.right();rest(true);await c.wait(320);await c.say("l_"+L);
+  if(at<w.length){await c.wait(750);s.classList.remove("good");return question()}
+  await c.wait(600);tray.innerHTML="";slots.querySelectorAll(".good").forEach(x=>x.classList.remove("good"));await c.wait(300);for(let i=0;i<w.length;i++){slots.children[i].classList.add("sing");await c.say("l_"+w[i]);slots.children[i].classList.remove("sing")}
   [...slots.children].forEach((x,i)=>setTimeout(()=>x.classList.add("sing"),i*120));await c.say(150,...snd,250);
   sfx.gate();$("#sgate").classList.add("flash");await c.wait(900);$("#sgate").classList.remove("flash");$("#sgate").innerHTML=`<img src="${src(G1)}">`;$("#pic").style.display="none";confetti(80);
   if(kind==="chest"){did("chest");pay(2);return cheers(c,2,["v_treasure"])}
@@ -22,5 +28,5 @@ function spell(o={}){scene("spell",async c=>{const kind=o.kind||"gate",w=o.w||WO
    await c.say(500,w==="mama"?"w_mama":"v_name",700)}
   const L0=known().length;save({lvl:lvl()+1,charge:0});const more=known().length>L0;await c.say("v_open");
   await c.wait(300);$("#white").style.transition="opacity .5s";$("#white").style.opacity=1;await c.wait(550);{const k=lvl();hero=birth(k);face="u";cam=null}goWorld(more?["v_new","v_grass"]:["v_grass"]);$("#white").style.opacity=0});
- mark();await c.wait(400);await c.say(...(kind==="gate"?[lvl()<2?"v_spell":300]:say1(kind,300)),...snd,350);busy=false;if(help)await ask();
- for(;;){await c.wait(1000);if(!busy&&at<w.length&&Date.now()-poke>8000){if(help)await ask();else{poke=Date.now();await c.say(snd[0])}}}})}
+ rest(true);await c.wait(400);await c.say(...(kind==="gate"?[lvl()<1?"v_spell":200]:say1(kind,300)),...snd,500);await question();
+ for(;;){await c.wait(1000);if(!busy&&at<w.length&&Date.now()-poke>6500){poke=Date.now();hand();if(help)await ask();else{poke=Date.now();await c.say(snd[0])}}}})}
