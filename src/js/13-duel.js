@@ -1,0 +1,37 @@
+// ---- the fight: Grummel hurls a picture, the Lautling its word starts with knocks it back
+function duel(mode){const king=mode==="king",dra=mode==="dragon";scene("duel",async c=>{const BOSS_HP=king?14:dra?9:8;let hp=BOSS_HP,hearts=3,combo=0,p=0,hold=true,busy=true,miss=0,slow=1,rd=0,L=null,w=null,prev=null,first=dra||!num("wins");
+ const READ=dra?spellable().filter(x=>x.length<6):[],team=dra?READ:[...ORDER].filter(n),boss=$("#boss"),boy=$("#boy"),bub=$("#bub"),tray=$("#dtray"),T=king?9:dra?24:Math.max(8,15-num("wins")*1.2);
+ const face=(k,cl="")=>{boss.className="at "+cl+(king?" king":"");boss.innerHTML=`<img src="${src((dra?"d_":"g_")+k)}">`};
+ const bars=()=>{$("#hearts").innerHTML=[0,1,2].map(i=>`<img class="${i<hearts?"":"off"}" src="${src("heart")}">`).join("");$("#bar i").style.transform=`scaleX(${Math.max(0,hp)/BOSS_HP})`;$("#combo").innerHTML=[0,1,2].map(i=>star(i<combo)).join("")};
+ const at=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+ const pos=()=>{const a=at(boss),z=at(boy),q=p;a[0]-=boss.offsetWidth*.62;return[a[0]+(z[0]-a[0])*q,a[1]-innerHeight*.05+(z[1]-a[1])*q-Math.sin(q*Math.PI)*innerHeight*.13]};
+ const draw=()=>{const[x,y]=pos();bub.style.transform=`translate(${x}px,${y}px) scale(${.75+.4*p}) rotate(${Math.sin(performance.now()/260)*7}deg)`};
+ const spelled=()=>[...w].map(x=>"l_"+x),word=()=>dra?c.say(...spelled()):c.say("w_"+w);
+ face("idle");boy.className="at";boy.innerHTML=`<img src="${src("back")}">`;bub.className="gone";tray.innerHTML="";$("#slime").classList.remove("go");bars();$("#hear3").innerHTML=EAR;
+ $("#hear3").onclick=bub.onclick=()=>{if(!busy)word()};
+ let pt=performance.now();(function loop(t){if(!c.on())return;const dt=Math.min(.05,(t-pt)/1000);pt=t;if(!hold&&!busy){p+=dt/T*slow;if(p>=1){p=1;splash()}}if(!bub.classList.contains("gone"))draw();requestAnimationFrame(loop)})(pt);
+ async function round(){const me=++rd;miss=0;p=0;hold=true;const o=team.filter(x=>x!==L),k=o.flatMap(x=>Array(1+Math.min(3,num("due:"+x))).fill(x));L=pick(k);const e=dra?[L,`<span class="fw">${[...L].map(x=>glyph(x,false).replace("0 0 100 100","15 8 70 84")).join("")}</span>`]:pick(START_WORDS[L].filter(x=>x[0]!==prev));w=prev=e[0];
+  tray.innerHTML=shuffle([L,...(dra?shuffle(team.filter(x=>x!==L)):near_(L)).slice(0,2)]).map(x=>`<button class="tile${dra?" pball":""}" data-l="${x}">${dra?PICS[x]:mon(x)}</button>`).join("");tray.querySelectorAll(".tile").forEach(grab);
+  face("idle");await c.wait(350);sfx.grr();face("throw");bub.innerHTML=e[1];bub.className=dra?"fire":"";sfx.fly();busy=false;
+  await c.say(150,...(dra?[...(first?["v_dragon"]:[]),...spelled()]:["w_"+w,...(first?["v_how","w_"+w]:[350,"w_"+w])]));first=false;if(me===rd)hold=false;await c.wait(1200);if(me===rd&&!busy)face("idle","laugh")}
+ function grab(b){let s=null;b.onpointerdown=e=>{if(busy)return;s=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(s&&!busy)b.style.transform=`translate(${e.clientX-s[0]}px,${e.clientY-s[1]}px)`};
+  b.onpointerup=b.onpointercancel=e=>{if(!s)return;const d=e.clientY-s[1];s=null;if(busy||e.type==="pointercancel"||d>40){b.style.transform="";return}hurl(b)}}
+ async function hurl(b){busy=true;const x=b.dataset.l,from=b.style.transform||"none";b.style.transform="";b.style.zIndex=20;const a=at(b),q=pos(),dx=q[0]-a[0],dy=q[1]-a[1],hit=`translate(${dx}px,${dy}px) rotate(360deg) scale(.8)`;
+  boy.classList.remove("toss");void boy.offsetWidth;boy.classList.add("toss");sfx.fly();const cry=c.say((dra?"w_":"l_")+x);
+  await b.animate([{transform:from},{transform:hit}],{duration:430,easing:"ease-in",fill:"forwards"}).finished;if(!c.on())return;
+  if(x!==L){miss++;combo=0;bars();sfx.boing();if(!dra)slip(L,x);face("idle","laugh");
+   await b.animate([{transform:hit},{transform:"none"}],{duration:480,easing:"ease-out"}).finished;b.getAnimations().forEach(y=>y.cancel());b.style.zIndex="";await cry;
+   await c.say(200,...(dra?["v_oops",...spelled()]:["w_"+w,250,"l_"+L]));if(miss>1)tray.querySelector(`[data-l="${L}"]`).classList.add("hintt");busy=false;return}
+  rd++;combo=Math.min(3,combo+1);const sup=combo===3,dmg=sup?3:!dra&&evo(x)?2:1;bub.classList.add("pop");
+  const g=at(boss),h2=`translate(${g[0]-a[0]}px,${g[1]-a[1]}px) rotate(900deg) scale(${sup?1.7:1})`;await b.animate([{transform:hit},{transform:h2}],{duration:sup?380:260,easing:"ease-in",fill:"forwards"}).finished;if(!c.on())return;
+  hp-=dmg;if(!miss&&!dra)save({["due:"+L]:Math.max(0,num("due:"+L)-1)});face("hit","hurt");(sup?sfx.power:sfx.hit)();const d=$("#duel");d.classList.remove("quake");void d.offsetWidth;d.classList.add("quake");impact(...g,sup);if(sup)confetti(50);bars();bub.className="gone";
+  await b.animate([{transform:h2},{transform:`translate(${(g[0]-a[0])*.5}px,${-innerHeight*.75}px) rotate(500deg)`,offset:.5},{transform:"none"}],{duration:650,easing:"ease-out"}).finished;b.getAnimations().forEach(y=>y.cancel());await cry;
+  if(hp<=0)return win();await c.say(sup?"v_power":dmg>1?"v_hit2":"v_hit",150);if(sup){combo=0;bars()}round()}
+ function impact(x,y,big){const e=document.createElement("div");e.className="impact";e.style.left=x+"px";e.style.top=y+"px";e.innerHTML='<svg viewBox="0 0 100 100"><path d="M50 2l9 26 24-14-10 26 25 8-24 12 12 25-26-9-9 23-10-23-26 11 11-26-24-12 26-9L18 14l24 13z" fill="#ffd21f" stroke="#23304a" stroke-width="3" stroke-linejoin="round"/><path d="M50 26l5 14 13-6-6 14 13 5-13 6 6 13-13-5-5 12-5-12-14 5 6-13-13-6 13-5-6-14 14 6z" fill="#fff"/></svg>';$("#duel").append(e);e.animate([{transform:"scale(.2) rotate(-30deg)",opacity:1},{transform:`scale(${big?2:1.1}) rotate(10deg)`,opacity:1,offset:.5},{transform:`scale(${big?2.3:1.3}) rotate(20deg)`,opacity:0}],{duration:560,easing:"ease-out"}).onfinish=()=>e.remove()}
+ async function splash(){busy=true;rd++;combo=0;hearts--;bub.className="gone";sfx.splat();face("throw","laugh");boy.innerHTML=`<img src="${src("slimed")}">`;boy.classList.add("ouch");const s=$("#slime");s.classList.remove("go");void s.getBoundingClientRect();s.classList.add("go");bars();if(!dra)save({["due:"+L]:Math.min(3,num("due:"+L)+1)});
+  await c.say("v_ouch",200,...(dra?[]:["l_"+L,150]),"w_"+w,250);boy.classList.remove("ouch");boy.innerHTML=`<img src="${src("back")}">`;slow*=.85;if(hearts<1){hearts=3;slow*=.75;await c.say("v_retry",200);bars()}round()}
+ async function win(){busy=true;face("out");sfx.win();confetti(110);tray.querySelectorAll(".mon").forEach((m,i)=>setTimeout(()=>sing(m),i*150));boy.innerHTML=`<img src="${src("cheer")}">`;const was=lvl(),firstD=dra&&!num("dragon");save(dra?{dragon:num("dragon")+1,charge:0}:king?{king:num("king")+1,lvl:Math.max(6,num("lvl")),rest:3,charge:0}:{wins:num("wins")+1,rest:3,charge:Math.min(NEED,charge()+2)});if(!dra)await c.say(300,"v_won");
+  if(king){confetti(150);sfx.evo();await c.say(200,"v_land");await c.wait(300);sfx.gate();$("#white").style.transition="opacity .5s";$("#white").style.opacity=1;await c.wait(600);hero=birth(6);look("u");cam=null;goWorld(["v_new"]);$("#white").style.opacity=0;return}
+  if(dra){sfx.evo();confetti(150);await c.say(300,"v_tamed",400);return party()}await c.wait(900);goWorld()}
+ await c.wait(300);sfx.grr();await c.wait(700);round()})}
+$("#flyb").innerHTML=`<img src="${src("d_fly")}">`;$("#flyb").onclick=()=>{if(!inWorld)return;flying=!flying;goal=null;if(flying){sfx.power();speak(["v_fly"]);grum=null}else{hero.from=hero.y;hero.fx=null;for(let i=0;i<6;i++)keep(hero);fan();rehot();puff(hero.x,hero.y,"#fff",8)}flyBtn()};

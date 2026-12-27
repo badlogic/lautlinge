@@ -1,0 +1,7 @@
+{
+  "name": "lautlinge",
+  "private": true,
+  "type": "module",
+  "description": "A German phonics game for Fabian: catch letter monsters by their sound, build words, tame a dragon.",
+  "scripts": { "build": "node build.mjs", "dev": "node serve.mjs", "deploy": "./deploy.sh" }
+}

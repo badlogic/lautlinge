@@ -1,0 +1,9 @@
+// ---- pictures
+const glyph=(L,low)=>{const t=low?L:L.toUpperCase();return`<svg viewBox="0 0 100 100"><text x="50" y="${low?74:80}" text-anchor="middle" font-family="Andika" font-weight="700" font-size="84" fill="#23304a">${t}</text></svg>`};
+const mon=(L,e=evo(L),cls="idle")=>`<div class="mon ${cls}" data-l="${L}"><img src="${src(L)}">${e?`<img class="crown" style="left:${INFO[L].cx}%;top:${INFO[L].cy}%" src="${src("crown")}"><span class="tag">${glyph(L,true)}</span>`:""}</div>`;
+const star=(on,nw)=>`<svg class="star ${on?"on":""} ${nw?"new":""}" viewBox="0 0 24 24"><path d="M12 2l3 6.700 7.200.8-5.400 4.900 1.500 7.200L12 18l-6.300 3.600 1.500-7.200L1.800 9.500 9 8.700z" stroke-linejoin="round"/></svg>`;
+const EAR='<svg viewBox="0 0 24 24" fill="none" stroke="#23304a" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.500v5h4l5 4.500V5L7 9.500z" fill="#23304a"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6a8.500 8.500 0 0 1 0 12"/></svg>';
+function wave(){const w=$(".wave");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");document.querySelectorAll("#wild .mon").forEach(sing)}
+function sing(m){m.classList.remove("say");void m.offsetWidth;m.classList.add("say")}
+function confetti(k=40){for(let i=0;i<k;i++){const e=document.createElement("i");e.className="conf";e.style.background=pick(["#ffd21f","#2f9bff","#ff5a36","#58c322","#a24be0","#fff"]);document.body.append(e);const a=Math.random()*6.28,r=20+Math.random()*50;
+ e.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*r}vmin,${Math.sin(a)*r-15}vmin) rotate(400deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*r*1.1}vmin,${Math.sin(a)*r+45}vmin) rotate(800deg)`,opacity:0}],{duration:1500+Math.random()*700,easing:"ease-out"}).onfinish=()=>e.remove()}}

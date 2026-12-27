@@ -1,0 +1,17 @@
+services:
+  web:
+    image: caddy:alpine
+    restart: unless-stopped
+    stop_grace_period: 1s
+    volumes:
+      - ../dist:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    labels:
+      caddy: lautlinge.mariozechner.at
+      caddy.reverse_proxy: "{{upstreams 80}}"
+    networks:
+      - caddy-network
+
+networks:
+  caddy-network:
+    external: true

@@ -1,0 +1,12 @@
+:80 {
+	root * /srv
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy no-referrer
+	@kept path /a/*
+	header @kept Cache-Control "public, max-age=31536000, immutable"
+	@page not path /a/*
+	header @page Cache-Control "no-cache"
+	file_server
+}
