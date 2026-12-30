@@ -1,0 +1,19 @@
+{
+  "_": "One entry per letter. say: what the voice reads, several words so the clearest can win. ipa: how the recogniser spells the sound. how: see README. seconds: how long the finished sound lasts.",
+  "m": {"say": ["Mamma.", "Lama."], "ipa": ["m"], "how": "hold", "seconds": 1.2},
+  "n": {"say": ["Kanne.", "Tanne."], "ipa": ["n"], "how": "hold", "seconds": 1.15},
+  "l": {"say": ["Lama.", "Alle.", "Limo."], "ipa": ["l"], "how": "hold", "seconds": 1.1},
+  "w": {"say": ["Wolke.", "Wal.", "Wurm."], "ipa": ["v", "w", "ʋ"], "how": "hold", "seconds": 1.1},
+  "a": {"say": ["Affe.", "Tasse."], "ipa": ["a", "aː", "ɑ", "ɑː", "ɑ5"], "how": "hold", "seconds": 0.45},
+  "e": {"say": ["Esel.", "Beere."], "ipa": ["e", "eː", "i5", "eɪ"], "how": "hold", "seconds": 0.85},
+  "i": {"say": ["Igel.", "Wiese."], "ipa": ["i", "iː", "i5"], "how": "hold", "seconds": 0.85},
+  "o": {"say": ["Oma.", "Opa."], "ipa": ["o", "oː", "o5"], "how": "hold", "seconds": 0.9},
+  "u": {"say": ["Uhu.", "Nudel."], "ipa": ["u", "uː"], "how": "hold", "seconds": 0.85},
+  "s": {"say": ["Tasse.", "Wasser."], "ipa": ["s"], "how": "hiss", "seconds": 1.3},
+  "f": {"say": ["Affe.", "Waffel."], "ipa": ["f"], "how": "hiss", "seconds": 1.15},
+  "h": {"say": ["Hase.", "Hose."], "ipa": ["h"], "how": "hiss", "seconds": 0.5},
+  "b": {"say": ["Ebbe.", "Krabbe."], "ipa": ["b"], "how": "burst"},
+  "k": {"say": ["Ecke.", "Backe."], "ipa": ["k", "kh"], "how": "burst"},
+  "p": {"say": ["Puppe.", "Pappe."], "ipa": ["p", "ph"], "how": "burst"},
+  "r": {"say": ["Rrrrrrrr."], "ipa": [], "how": "take", "seconds": 1.0}
+}

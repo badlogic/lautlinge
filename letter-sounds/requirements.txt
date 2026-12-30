@@ -1,0 +1,11 @@
+torch
+transformers
+huggingface_hub
+numpy
+scipy
+soundfile
+matplotlib
+pyworld
+setuptools<80
+lameenc
+piper-tts

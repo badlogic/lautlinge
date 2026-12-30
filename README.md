@@ -3,6 +3,9 @@
 A German phonics game for Fabian: he catches letter monsters by their sound, builds and reads words with them, fights
 King Grummel and tames a dragon. Live at https://lautlinge.mariozechner.at. No framework, no dependencies.
 
+**Looking for the letter sounds?** How "mmmm", "ssss" and a short "k" are made out of any text-to-speech voice, with
+a guide and code that runs by itself: [`letter-sounds/`](letter-sounds/).
+
 ## Work on it
 
 ```sh
@@ -60,6 +63,7 @@ A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `O
 - `tools/art/cut.py`: cuts any sheet in `art/` into pictures.
 - `art/`: the generated sheets (GPT Image 2.6 Sunburst, on magenta), cut by `tools/art/`.
 - `tools/voice/batch.py`: picks the best of several takes with a speech recogniser and encodes it.
+- `letter-sounds/`: the clean, automatic version of what `tools/voice/` did by hand. Start there.
 - `voice/`: the takes of "Pipi", Mario's cloned voice, made with Qwen3-TTS 1.7B by pibot's worker on his laptop;
   `tools/voice/` cuts, stretches and encodes them. Single sounds are cut from held sounds or from words, since speech
   models add a vowel ("sə"). S is always voiceless, as in Austria.

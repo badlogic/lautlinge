@@ -1,0 +1,5 @@
+models/
+venv/
+takes/thorsten/
+out/thorsten/
+out/*/*.wav
