@@ -27,7 +27,8 @@ def cells(im, cols, rows):
     for k in range(cols * rows):
         c = im.crop((k % cols * W // cols, k // cols * H // rows, (k % cols + 1) * W // cols, (k // cols + 1) * H // rows))
         a = np.asarray(c).copy(); lab, _ = label(a[..., 3] > 40); size = np.bincount(lab.ravel()); size[0] = 0
-        a[..., 3] = np.where((lab > 0) & (size[lab] < 60), 0, a[..., 3]); c = Image.fromarray(a)
+        edge = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]]); stray = [e for e in edge if e and size[e] < size.max() * .05]  # a neighbour's tip
+        a[..., 3] = np.where((lab > 0) & ((size[lab] < 60) | np.isin(lab, stray)), 0, a[..., 3]); c = Image.fromarray(a)
         yield c, c.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
 
 def put(name, im): im.save(f"assets/img/{who}_{name}.avif", quality=52, speed=2)

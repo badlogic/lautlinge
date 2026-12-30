@@ -19,14 +19,25 @@ npm run deploy   # on slayer, in /home/badlogic/lautlinge.mariozechner.at: build
 
 ## How it goes
 
-`lvl` is the region he has reached (0 to 11). A region's own letter comes first in its tall grass. Five gems open its
-gate, with a word to build (`WORDS`); region 5's is King Grummel, region 11's the dragon. New games start in regions 6
+`lvl` is the region he has reached (0 to 15). A region's own letter comes first in its tall grass. Five gems open its
+gate, with a word to build (`WORDS`); region 5's is King Grummel, region 11's the dragon, region 15's the stone giant. New games start in regions 6
 (balloons), 7 (chests), 8 (eggs) and 9 (signs). Building a word, he always hears the
 next letter's sound; waiting or missing twice makes the right monster glow. Missed letters come back sooner (`due:`), and letters he mixes up
 (`mix:`) stand side by side.
 
 The save is in the browser's `localStorage`. Parents' page (hold the people icon): listen to every sound, jump ahead,
 reset, or copy a link that carries the save to another device.
+
+`13b-more.js` has what came later: the raven who steals a Lautling, the kraken, the ghost, the giant, the syllable drum,
+rhymes, pairs, flying through hoops, friends (beaten enemies who help) and the tree house. **One new game at a time:** the
+next in `NEWER` appears only after the one before it was played. B/P and W/F (`CLOSE`) are not offered side by side
+until he knows both.
+
+**Playtesting:** tap the start screen's top left corner three times. That menu jumps anywhere and has a save of its own
+(`lautlinge-test`).
+
+**Stand-in voice:** the lines in `voice/batch4.json` are Supertonic's for now; Pipi's takes replace them
+(`tools/voice/batch.py`), and bring the rhyme words `w_mund`, `w_schuh`, … for more pairs in `RHYMES`.
 
 ## Add a hero
 
@@ -47,6 +58,7 @@ A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `O
 
 ## Sources
 
+- `tools/art/cut.py`: cuts any sheet in `art/` into pictures.
 - `art/`: the generated sheets (GPT Image 2.6 Sunburst, on magenta), cut by `tools/art/`.
 - `tools/voice/batch.py`: picks the best of several takes with a speech recogniser and encodes it.
 - `voice/`: the takes of "Pipi", Mario's cloned voice, made with Qwen3-TTS 1.7B by pibot's worker on his laptop;

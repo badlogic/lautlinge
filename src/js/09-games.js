@@ -5,13 +5,13 @@ const spellable=()=>{const k=known().filter(n);return Object.keys(PICS).filter(w
 const SYL=["ma","mi","mo","la","li","lo","sa","so","na","ne","no","fa","fe","ba","be","bo","ra","ro","ru","nu"];
 const NEEDS={balloon:6,chest:7,egg:8,sign:9}; // the region that brings each game in
 // the letters he takes for this one come first among the wrong ones
-const near_=L=>known().filter(x=>x!==L&&n(x)).map(x=>[x,num("mix:"+L+x)+num("mix:"+x+L)+Math.random()*2]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+const near_=L=>known().filter(x=>x!==L&&n(x)&&!twins(x,L)).map(x=>[x,num("mix:"+L+x)+num("mix:"+x+L)+Math.random()*2]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 const wanted=()=>{const k=known().filter(n);return pick(k.flatMap(L=>Array(1+2*Math.min(3,num("due:"+L))).fill(L)))};
 const pay=k=>save({charge:Math.min(NEED,charge()+k)});
 const say1=(key,...more)=>num("did:"+key)>1?more:["v_"+key,...more];
 const did=key=>save({["did:"+key]:num("did:"+key)+1});
 function slip(L,x){save({["miss:"+L]:num("miss:"+L)+1,["due:"+L]:Math.min(3,num("due:"+L)+1),["mix:"+L+x]:num("mix:"+L+x)+1})}
-async function cheers(c,gems,word){sfx.win();confetti(80);const e=document.createElement("div");e.className="won";e.innerHTML=Array(gems).fill('<i class="gem on"></i>').join("");$(".scene.on").append(e);await c.say(200,...word);await c.wait(500);e.remove();goWorld()}
+async function cheers(c,gems,word){sfx.win();save({coins:num("coins")+5});confetti(80);const e=document.createElement("div");e.className="won";e.innerHTML=Array(gems).fill('<i class="gem on"></i>').join("");$(".scene.on").append(e);await c.say(200,...word);await c.wait(500);e.remove();goWorld()}
 const PLAY={
  balloon(){scene("pop",async c=>{const L=wanted(),others=near_(L).slice(0,4),box=$("#sky");let got=0,on=true,poke=Date.now();box.innerHTML="";const bar=()=>$("#pops").innerHTML=Array.from({length:6},(_,i)=>star(i<got)).join("");bar();
   $("#hear4").onclick=()=>{poke=Date.now();c.say("l_"+L)};
@@ -31,6 +31,6 @@ const PLAY={
   for(const b of row.children)b.onclick=async()=>{if(busy)return;busy=true;poke=Date.now();const x=b.dataset.w;if(x===w){b.classList.add("yes");did("sign");pay(2);for(const l of line.children)l.classList.add("sing");await c.say((buf["x_"+w]?"x_":"w_")+w,200);return cheers(c,2,["v_right","w_"+w])}
    miss++;sfx.boing();b.classList.add("no");await c.say("w_"+x,150,"v_oops");b.classList.remove("no");b.classList.add("dim");await blend();if(miss>1)row.querySelector(`[data-w="${w}"]`).classList.add("hintc");busy=false};
   await c.wait(300);await c.say(...say1("sign",200));busy=false;await blend();for(;;){await c.wait(1000);if(!busy&&Date.now()-poke>11000)await blend()}})}};
-function party(){scene("party",async c=>{$("#dance").innerHTML=team().map((L,i)=>`<div style="animation-delay:${-i*.13}s">${mon(L)}</div>`).join("");$("#pfab").src=src(look_("cheer"));$("#pdra").src=src("d_out");$("#pma").src=src("mama");const b=$("#pgo");b.hidden=true;b.onclick=()=>goWorld();
+function party(line){scene("party",async c=>{$("#dance").innerHTML=team().map((L,i)=>`<div style="animation-delay:${-i*.13}s">${mon(L)}</div>`).join("");$("#pfab").src=src(look_("cheer"));$("#pdra").src=src("d_out");$("#pma").src=src("mama");const b=$("#pgo");b.hidden=true;b.onclick=()=>goWorld();
  (async()=>{const N=[523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0];for(let r=0;r<4;r++)for(const f of N){if(f){tone(f,0,.2,"triangle",.07);tone(f/2,0,.18,"square",.02)}await c.wait(230)}})();
- (async()=>{for(let i=0;i<9;i++){confetti(60);await c.wait(1300)}})();await c.wait(600);await c.say(praise("v_party"));await c.wait(1500);b.hidden=false})}
+ (async()=>{for(let i=0;i<9;i++){confetti(60);await c.wait(1300)}})();await c.wait(600);await c.say(line||praise("v_party"));await c.wait(1500);b.hidden=false})}
