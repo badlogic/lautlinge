@@ -7,9 +7,9 @@ const newPlays=()=>NEWER.reduce((s,k)=>s+num("did:"+k),0);
 function kindOf(o){if(o.s!=="any")return o.s;const u=openNew();if(!u.length)return null;const f=u.find(k=>!num("did:"+k));return f&&o.j===0?f:u[(o.i+newPlays())%u.length]}
 const openKind=o=>o.s==="any"?openNew().length>o.j:lvl()>=NEEDS[o.s];
 Object.assign(PICS,{wal:"🐋",wolke:"☁️",kino:"🎬",kuh:"🐄",papa:"👨",kamel:"🐫",wurm:"🪱",opa:"👴",ohr:"👂",uhr:"⏰"});
-const ANYPIC={...Object.fromEntries(Object.values(START_WORDS).flat()),...PICS};
-const BEATS={mama:2,oma:2,opa:2,lama:2,limo:2,salami:3,ananas:3,sofa:2,nase:2,banane:3,rose:2,esel:2,ufo:2,bus:1,ball:1,baum:1,nuss:1,melone:3,sonne:2,affe:2,maus:1,blume:2,boot:1,apfel:2,mond:1,loewe:2,lampe:2,igel:2,iglu:2,nudel:2,nest:1,elefant:3,erdbeere:3,fisch:1,frosch:1,fuchs:1,rakete:3,roboter:3,hund:1,hase:2,haus:1,hose:2,hut:1,wolke:2,wal:1,wurm:1,katze:2,kuh:1,kamel:2,kino:2,papa:2,pilz:1,pizza:2,pinguin:3};
-const RHYMES=[["nase","hase"],["rose","hose"],["maus","haus"]];
+const ANYPIC={mund:"👄",schuh:"👟",tatze:"🐾",socke:"🧦",glocke:"🔔",tanne:"🎄",pfanne:"🍳",...Object.fromEntries(Object.values(START_WORDS).flat()),...PICS};
+const BEATS={mama:2,oma:2,opa:2,lama:2,limo:2,salami:3,ananas:3,sofa:2,nase:2,banane:3,rose:2,esel:2,ufo:2,bus:1,ball:1,baum:1,nuss:1,melone:3,sonne:2,affe:2,maus:1,blume:2,boot:1,apfel:2,mond:1,loewe:2,lampe:2,igel:2,iglu:2,nudel:2,nest:1,elefant:3,erdbeere:3,fisch:1,frosch:1,fuchs:1,rakete:3,roboter:3,hund:1,hase:2,haus:1,hose:2,hut:1,wolke:2,wal:1,wurm:1,katze:2,kuh:1,kamel:2,kino:2,papa:2,pilz:1,pizza:2,pinguin:3,mund:1,schuh:1,tatze:2,socke:2,glocke:2,tanne:2,pfanne:2};
+const RHYMES=[["nase","hase"],["rose","hose"],["maus","haus"],["hund","mund"],["kuh","schuh"],["katze","tatze"],["socke","glocke"],["tanne","pfanne"]];
 const bought=k=>num("h:"+k);
 // ---- what a Lautling does when it hits
 const ATK={m:["❄️",150],a:["🍌",420],s:["💧",620],o:["🫧",300],l:["🧶",260],i:["✨",880],n:["💨",120],e:["💦",340],f:["🔥",200],b:["🍯",240],h:["🥕",520],r:["⚡",980],u:["🍃",180],w:["🌀",280],k:["🐾",460],p:["🪶",700]};

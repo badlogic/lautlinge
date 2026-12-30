@@ -1,1 +1,27 @@
-{"v_drum": "Klatsch das Wort! Für jede Silbe einmal auf die Trommel.", "v_rhyme": "Was reimt sich auf", "v_memory": "Finde die Paare!", "v_race": "Flieg durch den richtigen Ring!", "v_giant": "Der Steinriese! Welcher Lautling passt zum kleinen Buchstaben?", "v_house": "Willkommen in deinem Baumhaus!", "v_poor": "Dafür brauchst du noch mehr Münzen.", "v_buy": "Das gehört jetzt dir!", "v_land3": "Der Drache kennt ein geheimes Land. Komm mit!", "v_party2": "Du hast alle Lautlinge gefunden! Du kannst ja schon lesen!", "v_arm": "Tipp auf einen Arm und wirf den richtigen Lautling!", "v_light": "Es ist dunkel! Such mit der Lampe den richtigen Buchstaben.", "v_friend": "Ein neuer Freund!", "v_rhymes": "Das reimt sich!", "w_mund": "Mund.", "w_schuh": "Schuh.", "w_tatze": "Tatze.", "w_socke": "Socke.", "w_glocke": "Glocke.", "w_tanne": "Tanne.", "w_pfanne": "Pfanne."}
+{
+ "v_drum": "Klatsch das Wort! Für jede Silbe einmal auf die Trommel.",
+ "v_rhyme": "Was reimt sich auf",
+ "v_memory": "Finde die Paare!",
+ "v_race": "Flieg durch den richtigen Ring!",
+ "v_giant": "Der Steinriese! Welcher Lautling passt zum kleinen Buchstaben?",
+ "v_house": "Willkommen in deinem Baumhaus!",
+ "v_poor": "Dafür brauchst du noch mehr Münzen.",
+ "v_buy": "Das gehört jetzt dir!",
+ "v_land3": "Der Drache kennt ein geheimes Land. Komm mit!",
+ "v_party2": "Du hast alle Lautlinge gefunden! Du kannst ja schon lesen!",
+ "v_arm": "Tipp auf einen Arm und wirf den richtigen Lautling!",
+ "v_light": "Es ist dunkel! Such mit der Lampe den richtigen Buchstaben.",
+ "v_friend": "Ein neuer Freund!",
+ "v_rhymes": "Das reimt sich!",
+ "w_mund": "Mund.",
+ "w_schuh": "Schuh.",
+ "w_tatze": "Tatze.",
+ "w_socke": "Socke.",
+ "w_glocke": "Glocke.",
+ "w_tanne": "Tanne.",
+ "w_pfanne": "Pfanne.",
+ "w_bett": "Bett.",
+ "w_teppich": "Teppich.",
+ "w_topf": "Topf.",
+ "w_kopf": "Kopf."
+}

@@ -36,8 +36,7 @@ until he knows both.
 **Playtesting:** tap the start screen's top left corner three times. That menu jumps anywhere and has a save of its own
 (`lautlinge-test`).
 
-**Stand-in voice:** the lines in `voice/batch4.json` are Supertonic's for now; Pipi's takes replace them
-(`tools/voice/batch.py`), and bring the rhyme words `w_mund`, `w_schuh`, … for more pairs in `RHYMES`.
+S words from the voice start with a buzzing z; `tools/voice/sharp_s.py` gives them the sharp S.
 
 ## Add a hero
 
