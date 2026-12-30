@@ -38,6 +38,9 @@ that starts with one. A new one:
 2. `python tools/art/hero.py <id>`, then one entry in `HEROES`.
 3. Better with a voice: `w_<id>`, `x_<id>` (slow), `v_name_<id>`, `v_party_<id>`. Without them the name is sounded out.
 
+A name may have one letter beyond the first ten: `extra` (Hannah's H, a Lautling only she meets, in region 9).
+Pictures for clothes in pink or purple need a green background instead of magenta.
+
 ## Add a letter
 
 A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `ORDER` and `INFO` in `01-content.js`,
