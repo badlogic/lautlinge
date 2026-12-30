@@ -38,7 +38,6 @@ that starts with one. A new one:
 2. `python tools/art/hero.py <id>`, then one entry in `HEROES`.
 3. Better with a voice: `w_<id>`, `x_<id>` (slow), `v_name_<id>`, `v_party_<id>`. Without them the name is sounded out.
 
-A name may have one letter beyond the first ten: `extra` (Hannah's H, a Lautling only she meets, in region 9).
 Pictures for clothes in pink or purple need a green background instead of magenta.
 
 ## Add a letter
@@ -49,6 +48,7 @@ A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `O
 ## Sources
 
 - `art/`: the generated sheets (GPT Image 2.6 Sunburst, on magenta), cut by `tools/art/`.
+- `tools/voice/batch.py`: picks the best of several takes with a speech recogniser and encodes it.
 - `voice/`: the takes of "Pipi", Mario's cloned voice, made with Qwen3-TTS 1.7B by pibot's worker on his laptop;
   `tools/voice/` cuts, stretches and encodes them. Single sounds are cut from held sounds or from words, since speech
   models add a vowel ("sə"). S is always voiceless, as in Austria.

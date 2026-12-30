@@ -1,6 +1,6 @@
 // ---- the fight: Grummel hurls a picture, the Lautling its word starts with knocks it back
 function duel(mode){const king=mode==="king",dra=mode==="dragon";scene("duel",async c=>{const BOSS_HP=king?14:dra?9:8;let hp=BOSS_HP,hearts=3,combo=0,p=0,hold=true,busy=true,miss=0,slow=1,rd=0,L=null,w=null,prev=null,first=dra||!num("wins");
- const READ=dra?spellable().filter(x=>x.length<6):[],team=dra?READ:[...ORDER].filter(L=>n(L)&&START_WORDS[L]),boss=$("#boss"),boy=$("#boy"),bub=$("#bub"),tray=$("#dtray"),T=king?9:dra?24:Math.max(8,15-num("wins")*1.2);
+ const READ=dra?spellable().filter(x=>x.length<6):[],team=dra?READ:[...ORDER].filter(n),boss=$("#boss"),boy=$("#boy"),bub=$("#bub"),tray=$("#dtray"),T=king?9:dra?24:Math.max(8,15-num("wins")*1.2);
  const face=(k,cl="")=>{boss.className="at "+cl+(king?" king":"");boss.innerHTML=`<img src="${src((dra?"d_":"g_")+k)}">`};
  const bars=()=>{$("#hearts").innerHTML=[0,1,2].map(i=>`<img class="${i<hearts?"":"off"}" src="${src("heart")}">`).join("");$("#bar i").style.transform=`scaleX(${Math.max(0,hp)/BOSS_HP})`;$("#combo").innerHTML=[0,1,2].map(i=>star(i<combo)).join("")};
  const at=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};

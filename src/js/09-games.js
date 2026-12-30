@@ -1,5 +1,5 @@
 // ---- the second land's games. Each is a thing standing in the world; each pays gems for the gate.
-const PICS={mama:0,oma:"👵",lama:"🦙",limo:"🥤",salami:SALAMI,sofa:"🛋️",nase:"👃",ananas:"🍍",fabian:0,banane:"🍌",rose:"🌹",esel:"🫏",uhu:"🦉",ufo:"🛸",bus:"🚌",ball:"⚽",baum:"🌳",nuss:"🥜",melone:"🍉",sonne:"☀️",affe:"🐵",maus:"🐭",blume:"🌷",boot:"🚤",rabe:0};
+const PICS={hase:"🐰",hose:"👖",haus:"🏠",mama:0,oma:"👵",lama:"🦙",limo:"🥤",salami:SALAMI,sofa:"🛋️",nase:"👃",ananas:"🍍",fabian:0,banane:"🍌",rose:"🌹",esel:"🫏",uhu:"🦉",ufo:"🛸",bus:"🚌",ball:"⚽",baum:"🌳",nuss:"🥜",melone:"🍉",sonne:"☀️",affe:"🐵",maus:"🐭",blume:"🌷",boot:"🚤",rabe:0};
 delete PICS.rabe;PICS.mama=`<img class="photo" src="${src("mama")}">`;PICS.fabian=heroPic(HEROES[0]);
 const spellable=()=>{const k=known().filter(n);return Object.keys(PICS).filter(w=>[...w].every(c=>k.includes(c)))};
 const SYL=["ma","mi","mo","la","li","lo","sa","so","na","ne","no","fa","fe","ba","be","bo","ra","ro","ru","nu"];

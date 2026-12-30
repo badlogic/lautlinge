@@ -6,6 +6,5 @@ const unpackSave=t=>{try{const o=JSON.parse(atob(t.replaceAll("-","+").replaceAl
 const num=k=>Number(S[k])||0;
 function save(o){S={...S,...o};try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){console.warn(e)}}
 const lvl=()=>{const l=Math.min(NR-1,num("lvl"));return l===5&&num("king")?6:l},charge=()=>Math.min(NEED,num("charge")),n=L=>num("n:"+L),evo=L=>n(L)>=3;
-const known=()=>[...ORDER.slice(0,knownAt(lvl())),...(held.extra&&lvl()>=9?held.extra:"")];
-const shown=()=>[...ORDER].filter(L=>!EXTRA.includes(L)||held.extra===L||n(L)); // the letters this hero has or may still meet
+const known=()=>[...ORDER].slice(0,knownAt(lvl()));
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
