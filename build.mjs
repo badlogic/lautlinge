@@ -18,8 +18,10 @@ const id = hash.digest("hex").slice(0, 10);
 const base = `/a/${id}`;
 
 // every sound and picture the code names has to exist: a missing one is silent in the game
-const missing = [...js.matchAll(/"([vlwxs]_[a-z0-9]+)"/g)].map((m) => m[1]).filter((k) => !k.endsWith("_") && !sounds.includes(k));
+const missing = [...js.matchAll(/"([vlwxs]_[a-z0-9_]+)"/g)].map((m) => m[1]).filter((k) => !k.endsWith("_") && !sounds.includes(k) && !sounds.includes(`${k}_any`));
 missing.push(...[...js.matchAll(/src\("([a-z0-9_]+)"\)/g)].map((m) => m[1]).filter((k) => !images.includes(k)));
+for (const [, id] of js.matchAll(/\{id:"(\w+)"/g))
+	for (const p of "w00 w01 w02 w10 w11 w12 w13 w20 w21 w22 back cheer slimed sit".split(" ")) if (!images.includes(`${id}_${p}`)) missing.push(`${id}_${p}`);
 if (missing.length) throw new Error(`missing assets: ${[...new Set(missing)].join(", ")}`);
 
 rmSync("build", { recursive: true, force: true });

@@ -1,6 +1,6 @@
 // ---- the second land's games. Each is a thing standing in the world; each pays gems for the gate.
 const PICS={mama:0,oma:"👵",lama:"🦙",limo:"🥤",salami:SALAMI,sofa:"🛋️",nase:"👃",ananas:"🍍",fabian:0,banane:"🍌",rose:"🌹",esel:"🫏",uhu:"🦉",ufo:"🛸",bus:"🚌",ball:"⚽",baum:"🌳",nuss:"🥜",melone:"🍉",sonne:"☀️",affe:"🐵",maus:"🐭",blume:"🌷",boot:"🚤",rabe:0};
-delete PICS.rabe;PICS.mama=`<img class="photo" src="${src("mama")}">`;PICS.fabian=`<img class="photo" style="object-position:50% 0" src="${src("cheer")}">`;
+delete PICS.rabe;PICS.mama=`<img class="photo" src="${src("mama")}">`;PICS.fabian=heroPic(HEROES[0]);
 const spellable=()=>{const k=known().filter(n);return Object.keys(PICS).filter(w=>[...w].every(c=>k.includes(c)))};
 const SYL=["ma","mi","mo","la","li","lo","sa","so","na","ne","no","fa","fe","ba","be","bo","ra","ro","ru","nu"];
 const NEEDS={balloon:6,chest:7,egg:8,sign:9}; // the region that brings each game in
@@ -31,6 +31,6 @@ const PLAY={
   for(const b of row.children)b.onclick=async()=>{if(busy)return;busy=true;poke=Date.now();const x=b.dataset.w;if(x===w){b.classList.add("yes");did("sign");pay(2);for(const l of line.children)l.classList.add("sing");await c.say((buf["x_"+w]?"x_":"w_")+w,200);return cheers(c,2,["v_right","w_"+w])}
    miss++;sfx.boing();b.classList.add("no");await c.say("w_"+x,150,"v_oops");b.classList.remove("no");b.classList.add("dim");await blend();if(miss>1)row.querySelector(`[data-w="${w}"]`).classList.add("hintc");busy=false};
   await c.wait(300);await c.say(...say1("sign",200));busy=false;await blend();for(;;){await c.wait(1000);if(!busy&&Date.now()-poke>11000)await blend()}})}};
-function party(){scene("party",async c=>{$("#dance").innerHTML=team().map((L,i)=>`<div style="animation-delay:${-i*.13}s">${mon(L)}</div>`).join("");$("#pfab").src=src("cheer");$("#pdra").src=src("d_out");$("#pma").src=src("mama");const b=$("#pgo");b.hidden=true;b.onclick=()=>goWorld();
+function party(){scene("party",async c=>{$("#dance").innerHTML=team().map((L,i)=>`<div style="animation-delay:${-i*.13}s">${mon(L)}</div>`).join("");$("#pfab").src=src(look_("cheer"));$("#pdra").src=src("d_out");$("#pma").src=src("mama");const b=$("#pgo");b.hidden=true;b.onclick=()=>goWorld();
  (async()=>{const N=[523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0];for(let r=0;r<4;r++)for(const f of N){if(f){tone(f,0,.2,"triangle",.07);tone(f/2,0,.18,"square",.02)}await c.wait(230)}})();
- (async()=>{for(let i=0;i<9;i++){confetti(60);await c.wait(1300)}})();await c.wait(600);await c.say("v_party");await c.wait(1500);b.hidden=false})}
+ (async()=>{for(let i=0;i<9;i++){confetti(60);await c.wait(1300)}})();await c.wait(600);await c.say(praise("v_party"));await c.wait(1500);b.hidden=false})}

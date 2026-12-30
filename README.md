@@ -28,6 +28,16 @@ next letter's sound; waiting or missing twice makes the right monster glow. Miss
 The save is in the browser's `localStorage`. Parents' page (hold the people icon): listen to every sound, jump ahead,
 reset, or copy a link that carries the save to another device.
 
+## Add a hero
+
+Heroes are chosen on the start screen (`HEROES` in `01-content.js`) and share the device's save; `/#held=<id>` is a link
+that starts with one. A new one:
+
+1. Two sheets on flat magenta, `art/heroes/<id>-walk.png` and `<id>-poses.png`, made from Simon's or Fabian's as the
+   template (the layout is described in `tools/art/hero.py`). Describe the person in words; no photo is needed.
+2. `python tools/art/hero.py <id>`, then one entry in `HEROES`.
+3. Better with a voice: `w_<id>`, `x_<id>` (slow), `v_name_<id>`, `v_party_<id>`. Without them the name is sounded out.
+
 ## Add a letter
 
 A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `ORDER` and `INFO` in `01-content.js`,

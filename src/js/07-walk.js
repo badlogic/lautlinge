@@ -7,7 +7,13 @@ const team=()=>[...ORDER].filter(n);
 for(const id of["#duel","#fight","#spell","#title","#pop","#read","#party"])$(id).style.backgroundImage=`url(${src("fight")})`;
 const mood=()=>{const f=REG[region(hero?.y??0)].fight,u=`url(${src("fight")})`;for(const id of["#duel","#fight","#spell","#pop","#read"])$(id).style.backgroundImage=f?`linear-gradient(${f},${f}),${u}`:u};
 $("#dexb").innerHTML=`<img src="${src("m")}">`;$("#hear").innerHTML=$("#hear2").innerHTML=$("#hear4").innerHTML=$("#hear5").innerHTML=EAR;
-$("#title .cast").innerHTML=[..."masoli"].map(L=>mon(L,false)).join("");$("#who").src=src("cheer");
+$("#title .cast").innerHTML=[..."masoli"].map(L=>mon(L,false)).join("");
+function heroes(){$("#heroes").innerHTML=HEROES.map(h=>`<button data-h="${h.id}" class="${h===held?"on":""}" aria-label="${h.name}" aria-pressed="${h===held}"><img alt="" src="${src(h.id+"_cheer")}"><span>${h.name}</span></button>`).join("");
+ $("#heroes").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.h))}
+function choose(id){const h=HEROES.find(x=>x.id===id);if(!h)return;held=h;try{localStorage.setItem(HELD,id)}catch{}heroes()}
+{const m=location.hash.match(/held=(\w+)/);if(m)choose(m[1]);if(m&&!location.hash.includes("save="))history.replaceState(null,"",location.pathname)}
+heroes();
+
 $("#bush").innerHTML=`<img src="${src("bush")}"><div class="eyes"><i></i><i></i></div>`;
 const ready=()=>charge()>=NEED;
 const look=f=>{face=f};
