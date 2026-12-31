@@ -9,7 +9,8 @@ const mood=()=>{const f=REG[region(hero?.y??0)].fight,u=`url(${src("fight")})`;f
 $("#night").style.backgroundImage=`url(${src("bg_night")})`;$("#room").style.backgroundImage=`url(${src("bg_room")})`;for(const i of[6,7,8,9,10,11])$("#hear"+i).innerHTML=EAR;
 $("#dexb").innerHTML=`<img src="${src("m")}">`;$("#hear").innerHTML=$("#hear2").innerHTML=$("#hear4").innerHTML=$("#hear5").innerHTML=EAR;
 $("#title .cast").innerHTML=[..."masoli"].map(L=>mon(L,false)).join("");
-function heroes(){$("#heroes").style.setProperty("--k",HEROES.length);$("#heroes").innerHTML=HEROES.map(h=>`<button data-h="${h.id}" class="${h===held?"on":""}" aria-label="${h.name}" aria-pressed="${h===held}"><img alt="" src="${src(h.id+"_cheer")}"><span>${h.name}</span></button>`).join("");
+// two sides, left and right of the play button; upright, two rows below it
+function heroes(){const half=Math.ceil(HEROES.length/2);$("#heroes").style.setProperty("--k",half);$("#heroes").innerHTML=[HEROES.slice(0,half),HEROES.slice(half)].map(side=>`<div>${side.map(h=>`<button data-h="${h.id}" class="${h===held?"on":""}" aria-label="${h.name}" aria-pressed="${h===held}"><img alt="" src="${src(h.id+"_cheer")}"><span>${h.name}</span></button>`).join("")}</div>`).join("");
  $("#heroes").querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.dataset.h))}
 function choose(id){const h=HEROES.find(x=>x.id===id);if(!h)return;held=h;try{localStorage.setItem(HELD,id)}catch{}heroes()}
 {const m=location.hash.match(/held=(\w+)/);if(m)choose(m[1]);if(m&&!location.hash.includes("save="))history.replaceState(null,"",location.pathname)}
