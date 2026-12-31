@@ -50,7 +50,7 @@ that starts with one. A new one:
    template (the layout is described in `tools/art/hero.py`). Describe the person in words; no photo is needed.
 2. `python tools/art/hero.py <id>`, then one entry in `HEROES`.
 3. A letter of the name that isn't in the game by region 9 stands in the gate already, but needs its sound `l_<x>`: until
-   it is there the hero stays hidden (Magda waits for `l_g` and `l_d`).
+   it is there the hero stays hidden (Magda needed `l_g` and `l_d`).
 4. Better with a voice: `w_<id>`, `x_<id>` (slow), `v_name_<id>`, `v_party_<id>`. Without them the name is sounded out.
 
 Pictures for clothes in pink or purple need a green background instead of magenta; green clothes need magenta.
