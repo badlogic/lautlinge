@@ -1,10 +1,12 @@
 // ---- content: a new letter needs a monster picture, a sound l_<x> and its place in ORDER
 // ---- who plays: chosen on the start screen, remembered on this device; a link ending in #held=<id> chooses too.
 // A new hero: tools/art/hero.py cuts the pictures <id>_*, then one entry here. The name is the word of the gate at the
-// end of region 9, so its letters must be among the first eleven of ORDER. With w_<id>, x_<id>, v_name_<id> and
-// v_party_<id> recorded the name is spoken; without, it is sounded out and the praise goes without it.
+// end of region 9. Letters he hasn't met by then (Magda's g and d: not among the first eleven of ORDER) stand in it
+// already and sing when their turn comes; a hero with a letter that has no sound l_<x> stays hidden. With w_<id>, x_<id>,
+// v_name_<id> and v_party_<id> recorded the name is spoken; without, it is sounded out and the praise goes without it.
 // mute: places in the name that make no sound of their own (the second n of Hannah and Fanni, Hannah's last h).
-const HEROES=[{id:"fabian",name:"Fabian"},{id:"simon",name:"Simon"},{id:"hannah",name:"Hannah",mute:[3,5]},{id:"fanni",name:"Fanni",mute:[3]}];
+const HEROES=[{id:"fabian",name:"Fabian"},{id:"simon",name:"Simon"},{id:"hannah",name:"Hannah",mute:[3,5]},{id:"fanni",name:"Fanni",mute:[3]},{id:"magda",name:"Magda"}]
+ .filter(h=>[...h.id].every(x=>SOUNDS.includes("l_"+x)));
 const HELD="lautlinge-held";let held=HEROES[0];try{held=HEROES.find(h=>h.id===localStorage.getItem(HELD))||held}catch{}
 const look_=n=>`${held.id}_${n}`,heroPic=(h=held)=>`<img class="photo" style="object-position:50% 0" src="${src(h.id+"_cheer")}">`;
 const ORDER="masolinefbhruwkp";
