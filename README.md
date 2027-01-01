@@ -68,7 +68,7 @@ A monster `assets/img/<x>.avif`, its sound `l_<x>.mp3`, words `w_*.mp3`; then `O
 - `letter-sounds/`: the clean, automatic version of what `tools/voice/` did by hand. Start there.
 - `voice/`: the takes of "Pipi", Mario's cloned voice, made with Qwen3-TTS 1.7B by pibot's worker on his laptop;
   `tools/voice/` cuts, stretches and encodes them. Single sounds are cut from held sounds or from words, since speech
-  models add a vowel ("sə"). S is always voiceless, as in Austria.
+  models add a vowel ("sə"). W is a recorded W, moved to the voice's pitch and mouth size. S is always voiceless, as in Austria.
 - The scripts in `tools/` still have the paths of the folder they were written in
   (`/home/badlogic/scratch/yann`); set them before running.
 - Font: Andika (SIL, OFL).

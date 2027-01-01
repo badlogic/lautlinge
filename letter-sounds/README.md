@@ -11,7 +11,7 @@ sound in them, cuts it out and makes it last:
 "Mamma"  →  where is the m?  →  0.28 to 0.39 s  →  cut, stretch  →  mmmmmm
 ```
 
-The game in this repository, [Lautlinge](https://lautlinge.mariozechner.at), uses sounds made this way. The recipes are
+The game in this repository, [Lautlinge](https://lautlinge.mariozechner.at), uses sounds made this way (its W is a recorded one). The recipes are
 German; for another language you change one file.
 
 ## Try it
