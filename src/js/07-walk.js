@@ -41,7 +41,7 @@ function goWorld(line){scene("world",async c=>{if(!hero){hero=birth(Math.min(lvl
 const U=()=>Math.min(innerWidth,innerHeight)*.0085;
 const toWorld=(px,py)=>({x:cam.x+(px-innerWidth/2)/U(),y:cam.y+(py-innerHeight/2)/U()});
 cv.addEventListener("pointerdown",e=>{if(!inWorld||!cam)return;wake=Date.now();const p=toWorld(e.clientX,e.clientY);
- for(const[i,L]of followers().entries()){const q=mate(i);if(Math.abs(q.x-p.x)<6&&p.y<q.y+2&&p.y>q.y-14){singing[L]=performance.now();L.length>1?sfx.right():speak(["l_"+L]);return}}
+ if(!flying)for(const[i,L]of followers().entries()){const q=mate(i);if(Math.abs(q.x-p.x)<6&&p.y<q.y+2&&p.y>q.y-14){singing[L]=performance.now();L.length>1?sfx.right():speak(["l_"+L]);return}}
  if(rob?.st==="flee"&&Math.abs(rob.x-p.x)<14&&p.y<rob.y+4&&p.y>rob.y-32){goal={rob:1};return}
  if(Math.abs(p.x-TREE.x)<18&&p.y<TREE.y+2&&p.y>TREE.y-40){goal={x:TREE.x,y:TREE.y+12};return}
  if(grum&&Math.abs(grum.x-p.x)<12&&p.y<grum.y+3&&p.y>grum.y-24){goal={grum:1};return}
