@@ -41,7 +41,7 @@ function goWorld(line){scene("world",async c=>{if(!hero){hero=birth(Math.min(lvl
 const U=()=>Math.min(innerWidth,innerHeight)*.0085;
 const toWorld=(px,py)=>({x:cam.x+(px-innerWidth/2)/U(),y:cam.y+(py-innerHeight/2)/U()});
 cv.addEventListener("pointerdown",e=>{if(!inWorld||!cam)return;wake=Date.now();const p=toWorld(e.clientX,e.clientY);
- for(const[i,L]of followers().entries()){const q=mate(i);if(Math.abs(q.x-p.x)<6&&p.y<q.y+2&&p.y>q.y-14){singing[L]=performance.now();L.length>1?sfx.right():speak(["l_"+L]);return}}
+ if(!flying)for(const[i,L]of followers().entries()){const q=mate(i);if(Math.abs(q.x-p.x)<6&&p.y<q.y+2&&p.y>q.y-14){singing[L]=performance.now();L.length>1?sfx.right():speak(["l_"+L]);return}}
  if(rob?.st==="flee"&&Math.abs(rob.x-p.x)<14&&p.y<rob.y+4&&p.y>rob.y-32){goal={rob:1};return}
  if(Math.abs(p.x-TREE.x)<18&&p.y<TREE.y+2&&p.y>TREE.y-40){goal={x:TREE.x,y:TREE.y+12};return}
  if(grum&&Math.abs(grum.x-p.x)<12&&p.y<grum.y+3&&p.y>grum.y-24){goal={grum:1};return}
@@ -81,7 +81,7 @@ function step(dt){let dx=0,dy=0;for(const k in keys){dx+=DIR[k][0];dy+=DIR[k][1]
  if(grum&&!flying){const d=Math.hypot(grum.x-hero.x,grum.y-hero.y);grum.t-=dt;const chase=d<58;if(chase){if(!grum.mad){grum.mad=1;sfx.grr()}grum.tx=hero.x;grum.ty=hero.y}else{grum.mad=0;if(grum.t<0){const p=pick(PATCH.filter(q=>q.r===grum.r));grum.tx=p.x;grum.ty=p.y+7;grum.t=6}}
   const a=grum.tx-grum.x,b=grum.ty-grum.y,m=Math.hypot(a,b);if(m>1){const s=(chase?19:11)*dt;grum.from=grum.y;grum.fx=grum.x;grum.x+=a/m*s;grum.y+=b/m*s;keep(grum,1)}
   if(region(hero.y)!==grum.r)grum=null;else if(d<13)return enter(duel)}
- if(rob&&thief(dt))return;
+ if(rob&&!flying&&thief(dt))return;
  if(from&&Math.hypot(hero.x-from.x,hero.y-from.y)>7)from=null;
  if(!from&&!flying&&near(TREE.x,TREE.y+9,7)&&(goal==null||Math.hypot(goal.x-TREE.x,goal.y-TREE.y-12)<14))return enter(house);
  if(!from&&!flying&&!ready())for(const o of STATIONS)if(live(o)&&near(o.x,o.y+2,9)){const kind=kindOf(o);used.add(o.i);const a=STATIONS.filter(q=>q.r===o.r);if(a.every(q=>used.has(q.i)))a.forEach(q=>q!==o&&used.delete(q.i));return enter(PLAY[kind])}
